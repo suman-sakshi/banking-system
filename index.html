@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Northstar Banking</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2 3 7v2h18V7l-9-5Zm-7 9v7H3v2h18v-2h-2v-7h-2v7h-3v-7h-2v7H9v-7H7Z"/></svg>
+        </div>
+        <span>Northstar</span>
+      </div>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10Zm0 8h8v-6H3v6Zm10 0h8V11h-8v10Zm0-18v6h8V3h-8Z"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="accounts">
+          <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3ZM8 11c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Zm8 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5ZM8 13c-2.67 0-8 1.34-8 4v2h6v-2.5c0-.85.33-1.61.92-2.26C7.38 13.14 7.65 13 8 13Z"/></svg>
+          <span>Accounts</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-dot"></div>
+        <div>
+          <strong>System Online</strong>
+          <span>All services operational</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Open menu">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z"/></svg>
+        </button>
+        <div class="topbar-copy">
+          <span class="eyebrow">Banking workspace</span>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <button class="primary-button" id="openAccountButton">
+          <svg viewBox="0 0 24 24"><path d="M11 5h2v14h-2V5Zm-6 6h14v2H5v-2Z"/></svg>
+          Open account
+        </button>
+      </header>
+
+      <div class="content">
+        <section id="dashboardView" class="view active">
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon blue">
+                <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3ZM8 11c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Zm8 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5ZM8 13c-2.67 0-8 1.34-8 4v2h6v-2.5c0-.85.33-1.61.92-2.26C7.38 13.14 7.65 13 8 13Z"/></svg>
+              </div>
+              <div>
+                <span>Total accounts</span>
+                <strong id="totalAccounts">0</strong>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon green">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2Zm0 14H4v-6h16v6Zm0-10H4V6h16v2Z"/></svg>
+              </div>
+              <div>
+                <span>Total balance</span>
+                <strong id="totalBalance">$0.00</strong>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon amber">
+                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 15h-2v-2h2v2Zm0-4h-2V7h2v6Z"/></svg>
+              </div>
+              <div>
+                <span>Minimum balance</span>
+                <strong>$500.00</strong>
+              </div>
+            </article>
+          </div>
+
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Recent accounts</h2>
+                <p>Latest customer accounts</p>
+              </div>
+              <button class="text-button" data-view-link="accounts">View all accounts</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Account</th><th>Account holder</th><th>Balance</th><th>Status</th><th></th></tr>
+                </thead>
+                <tbody id="recentAccountsBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="accountsView" class="view">
+          <section class="panel accounts-panel">
+            <div class="panel-header">
+              <div>
+                <h2>All accounts</h2>
+                <p>Manage customer balances and account access</p>
+              </div>
+              <label class="search">
+                <svg viewBox="0 0 24 24"><path d="m20.7 19.3-3.8-3.8a7.9 7.9 0 1 0-1.4 1.4l3.8 3.8 1.4-1.4ZM5 11a6 6 0 1 1 12 0 6 6 0 0 1-12 0Z"/></svg>
+                <input id="accountSearch" type="search" placeholder="Search accounts" />
+              </label>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Account</th><th>Account holder</th><th>Balance</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="accountsBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </div>
+    </main>
+
+    <div class="modal-backdrop" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+      <div class="modal">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow">New customer</span>
+            <h2 id="accountModalTitle">Open an account</h2>
+          </div>
+          <button class="icon-button" data-close-modal aria-label="Close">
+            <svg viewBox="0 0 24 24"><path d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4 6.4 5Z"/></svg>
+          </button>
+        </div>
+        <form id="openAccountForm">
+          <div class="form-grid">
+            <label>First name<input name="firstName" required autocomplete="given-name" /></label>
+            <label>Last name<input name="lastName" required autocomplete="family-name" /></label>
+          </div>
+          <label>Initial balance
+            <div class="money-input"><span>$</span><input name="balance" type="number" min="0" step="0.01" value="500" required /></div>
+          </label>
+          <p class="form-note">Accounts must maintain a minimum balance of $500.00.</p>
+          <div class="modal-actions">
+            <button type="button" class="secondary-button" data-close-modal>Cancel</button>
+            <button type="submit" class="primary-button">Create account</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="transactionModal" role="dialog" aria-modal="true" aria-labelledby="transactionModalTitle">
+      <div class="modal small-modal">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow" id="transactionEyebrow">Transaction</span>
+            <h2 id="transactionModalTitle">Deposit funds</h2>
+          </div>
+          <button class="icon-button" data-close-transaction aria-label="Close">
+            <svg viewBox="0 0 24 24"><path d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4 6.4 5Z"/></svg>
+          </button>
+        </div>
+        <form id="transactionForm">
+          <div class="account-summary" id="transactionAccount"></div>
+          <label id="transactionAmountLabel">Amount
+            <div class="money-input"><span>$</span><input id="transactionAmount" type="number" min="0.01" step="0.01" required /></div>
+          </label>
+          <p class="form-error" id="transactionError"></p>
+          <div class="modal-actions">
+            <button type="button" class="secondary-button" data-close-transaction>Cancel</button>
+            <button type="submit" class="primary-button" id="transactionSubmit">Confirm deposit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
